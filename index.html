@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AI Hub - A collection of useful AI prompt and text tools.">
+<title>AI Hub | Smart Tools</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0d14;color:#f5f5f5;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252735}
+.logo{font-size:25px;font-weight:bold;color:#a78bfa}
+.logo span{color:white}
+main{max-width:1000px;margin:55px auto;padding:0 20px}
+.hero{text-align:center;margin-bottom:40px}
+.hero h1{font-size:clamp(34px,7vw,56px);margin-bottom:12px}
+.hero h1 span{color:#a78bfa}
+.hero p{color:#a5a8b8;line-height:1.6}
+.tabs{display:flex;gap:12px;justify-content:center;margin:30px 0}
+button{cursor:pointer;border:0;border-radius:10px;padding:12px 18px;font-weight:bold}
+.tab{background:#191c29;color:#bbb}
+.tab.active,.primary{background:#8b5cf6;color:white}
+.panel{background:#141722;border:1px solid #292d3d;border-radius:18px;padding:25px;margin-bottom:25px}
+h2{margin-top:0}
+label{display:block;color:#c5c6d0;margin:17px 0 8px}
+input,textarea,select{width:100%;padding:14px;background:#0c0f18;border:1px solid #34394b;border-radius:9px;color:white;font:inherit}
+textarea{min-height:110px;resize:vertical}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.secondary{background:#292d3d;color:white}
+.output{white-space:pre-wrap;line-height:1.6;color:#ddd;min-height:90px}
+.stats{display:flex;gap:20px;flex-wrap:wrap;color:#a78bfa;margin-top:12px}
+.hidden{display:none}
+footer{text-align:center;color:#777;padding:30px;border-top:1px solid #252735}
+@media(max-width:600px){main{margin:30px auto}.panel{padding:18px}.tabs button{flex:1;padding:12px 8px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">✦ AI <span>Hub</span></div>
+  <div>Smart digital tools</div>
+</header>
+
+<main>
+<section class="hero">
+  <h1>Tools for a <span>Smarter</span> Workflow</h1>
+  <p>A simple collection of useful tools to help you create better prompts and work with text.</p>
+</section>
+
+<div class="tabs">
+  <button class="tab active" id="builderTab">Prompt Builder</button>
+  <button class="tab" id="textTab">Text Tools</button>
+</div>
+
+<section class="panel" id="builder">
+  <h2>✦ AI Prompt Builder</h2>
+  <p style="color:#999">Create clear, structured prompts for AI assistants.</p>
+
+  <label for="task">What do you want the AI to do?</label>
+  <input id="task" placeholder="Example: Explain how solar energy works">
+
+  <label for="context">Additional context</label>
+  <textarea id="context" placeholder="Add any useful details..."></textarea>
+
+  <label for="tone">Choose a tone</label>
+  <select id="tone">
+    <option>Professional</option>
+    <option>Friendly</option>
+    <option>Creative</option>
+    <option>Simple and clear</option>
+    <option>Technical</option>
+  </select>
+
+  <label for="format">Desired output format</label>
+  <select id="format">
+    <option>Step-by-step explanation</option>
+    <option>Bullet points</option>
+    <option>Detailed article</option>
+    <option>Short summary</option>
+    <option>Code with explanations</option>
+  </select>
+
+  <div class="actions">
+    <button class="primary" id="generate">Generate Prompt</button>
+    <button class="secondary" id="clearPrompt">Clear</button>
+  </div>
+
+  <div class="panel" style="margin-top:25px;margin-bottom:0">
+    <h3>Your generated prompt</h3>
+    <div class="output" id="result">Your prompt will appear here...</div>
+    <button class="secondary" id="copyPrompt">Copy Prompt</button>
+  </div>
+</section>
+
+<section class="panel hidden" id="textTools">
+  <h2>Text Tools</h2>
+  <p style="color:#999">Quick and simple text editing utilities.</p>
+  <label for="textInput">Enter your text</label>
+  <textarea id="textInput" placeholder="Type or paste your text here..."></textarea>
+
+  <div class="stats">
+    <span>Words: <b id="words">0</b></span>
+    <span>Characters: <b id="chars">0</b></span>
+    <span>Sentences: <b id="sentences">0</b></span>
+  </div>
+
+  <div class="actions">
+    <button class="primary" id="upper">UPPERCASE</button>
+    <button class="secondary" id="lower">lowercase</button>
+    <button class="secondary" id="clean">Clean spaces</button>
+    <button class="secondary" id="copyText">Copy text</button>
+    <button class="secondary" id="clearText">Clear</button>
+  </div>
+</section>
+</main>
+
+<footer>AI Hub · A simple open-source digital toolkit</footer>
+
+<script>
+const builderTab=document.getElementById("builderTab");
+const textTab=document.getElementById("textTab");
+const builder=document.getElementById("builder");
+const textTools=document.getElementById("textTools");
+
+builderTab.onclick=()=>{
+  builder.classList.remove("hidden");
+  textTools.classList.add("hidden");
+  builderTab.classList.add("active");
+  textTab.classList.remove("active");
+};
+
+textTab.onclick=()=>{
+  textTools.classList.remove("hidden");
+  builder.classList.add("hidden");
+  textTab.classList.add("active");
+  builderTab.classList.remove("active");
+};
+
+const task=document.getElementById("task");
+const context=document.getElementById("context");
+const result=document.getElementById("result");
+
+document.getElementById("generate").onclick=()=>{
+  if(!task.value.trim()){
+    alert("Please enter a task first.");
+    return;
+  }
+  result.textContent=
+`Act as a helpful expert.
+
+Your task:
+${task.value.trim()}
+
+Additional context:
+${context.value.trim() || "No additional context provided."}
+
+Tone: ${document.getElementById("tone").value}
+
+Output format: ${document.getElementById("format").value}
+
+Please provide an accurate, clear and well-structured response.`;
+};
+
+document.getElementById("clearPrompt").onclick=()=>{
+  task.value="";
+  context.value="";
+  result.textContent="Your prompt will appear here...";
+};
+
+async function copyContent(content){
+  try{
+    await navigator.clipboard.writeText(content);
+    alert("Copied successfully!");
+  }catch(e){
+    alert("Copy is unavailable in this browser.");
+  }
+}
+
+document.getElementById("copyPrompt").onclick=()=>{
+  if(result.textContent!=="Your prompt will appear here...")
+    copyContent(result.textContent);
+};
+
+const textInput=document.getElementById("textInput");
+
+function updateStats(){
+  const value=textInput.value;
+  document.getElementById("words").textContent=
+    value.trim()?value.trim().split(/\s+/).length:0;
+  document.getElementById("chars").textContent=value.length;
+  document.getElementById("sentences").textContent=
+    (value.match(/[.!?]+/g)||[]).length;
+}
+
+textInput.addEventListener("input",updateStats);
+
+document.getElementById("upper").onclick=()=>{
+  textInput.value=textInput.value.toUpperCase();
+  updateStats();
+};
+document.getElementById("lower").onclick=()=>{
+  textInput.value=textInput.value.toLowerCase();
+  updateStats();
+};
+document.getElementById("clean").onclick=()=>{
+  textInput.value=textInput.value.trim().replace(/\s+/g," ");
+  updateStats();
+};
+document.getElementById("copyText").onclick=()=>{
+  if(textInput.value)copyContent(textInput.value);
+};
+document.getElementById("clearText").onclick=()=>{
+  textInput.value="";
+  updateStats();
+};
+</script>
+</body>
+</html>
