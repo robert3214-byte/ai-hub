@@ -1,217 +1,1112 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="AI Hub - A collection of useful AI prompt and text tools.">
-<title>AI Hub | Smart Tools</title>
+<title>AI Hub - Your AI Workspace</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b0d14;color:#f5f5f5;font-family:Arial,sans-serif}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252735}
-.logo{font-size:25px;font-weight:bold;color:#a78bfa}
-.logo span{color:white}
-main{max-width:1000px;margin:55px auto;padding:0 20px}
-.hero{text-align:center;margin-bottom:40px}
-.hero h1{font-size:clamp(34px,7vw,56px);margin-bottom:12px}
-.hero h1 span{color:#a78bfa}
-.hero p{color:#a5a8b8;line-height:1.6}
-.tabs{display:flex;gap:12px;justify-content:center;margin:30px 0}
-button{cursor:pointer;border:0;border-radius:10px;padding:12px 18px;font-weight:bold}
-.tab{background:#191c29;color:#bbb}
-.tab.active,.primary{background:#8b5cf6;color:white}
-.panel{background:#141722;border:1px solid #292d3d;border-radius:18px;padding:25px;margin-bottom:25px}
-h2{margin-top:0}
-label{display:block;color:#c5c6d0;margin:17px 0 8px}
-input,textarea,select{width:100%;padding:14px;background:#0c0f18;border:1px solid #34394b;border-radius:9px;color:white;font:inherit}
-textarea{min-height:110px;resize:vertical}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.secondary{background:#292d3d;color:white}
-.output{white-space:pre-wrap;line-height:1.6;color:#ddd;min-height:90px}
-.stats{display:flex;gap:20px;flex-wrap:wrap;color:#a78bfa;margin-top:12px}
-.hidden{display:none}
-footer{text-align:center;color:#777;padding:30px;border-top:1px solid #252735}
-@media(max-width:600px){main{margin:30px auto}.panel{padding:18px}.tabs button{flex:1;padding:12px 8px}}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --bg: #080711;
+    --card: rgba(22, 18, 38, 0.78);
+    --purple: #a855f7;
+    --pink: #ec4899;
+    --blue: #6366f1;
+    --text: #f8f7ff;
+    --muted: #aaa4bd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* ANIMATED BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -2;
+    background:
+        radial-gradient(ellipse at 50% 0%, #17102c 0%, transparent 60%),
+        #080711;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.55;
+    will-change: transform;
+}
+
+.orb-1 {
+    width: 520px;
+    height: 520px;
+    background: #8b20ff;
+    top: -180px;
+    left: -150px;
+    animation: floatOrb1 14s ease-in-out infinite;
+}
+
+.orb-2 {
+    width: 480px;
+    height: 480px;
+    background: #4f46e5;
+    top: 35%;
+    right: -180px;
+    animation: floatOrb2 17s ease-in-out infinite;
+}
+
+.orb-3 {
+    width: 420px;
+    height: 420px;
+    background: #d026a5;
+    bottom: -180px;
+    left: 25%;
+    animation: floatOrb3 16s ease-in-out infinite;
+}
+
+.orb-4 {
+    width: 350px;
+    height: 350px;
+    background: #6d28d9;
+    top: 65%;
+    left: -180px;
+    animation: floatOrb4 19s ease-in-out infinite;
+}
+
+@keyframes floatOrb1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(180px, 100px) scale(1.25); }
+    50% { transform: translate(100px, 260px) scale(.9); }
+    75% { transform: translate(-50px, 130px) scale(1.15); }
+}
+
+@keyframes floatOrb2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    30% { transform: translate(-180px, 120px) scale(1.2); }
+    60% { transform: translate(-100px, -160px) scale(.85); }
+}
+
+@keyframes floatOrb3 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    35% { transform: translate(160px, -150px) scale(1.3); }
+    70% { transform: translate(-120px, -70px) scale(.9); }
+}
+
+@keyframes floatOrb4 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(220px, -180px) scale(1.3); }
+}
+
+.background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(8,7,17,.15),
+        rgba(8,7,17,.3)
+    );
+}
+
+/* NAVBAR */
+
+nav {
+    width: 100%;
+    padding: 24px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: absolute;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #c5bfd4;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+.nav-button {
+    padding: 12px 21px;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #9333ea, #6366f1);
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 0 25px rgba(147,51,234,.25);
+    transition: .3s;
+}
+
+.nav-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 35px rgba(147,51,234,.5);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 790px;
+    padding: 190px 8% 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.tag {
+    padding: 10px 18px;
+    border: 1px solid rgba(168,85,247,.35);
+    background: rgba(168,85,247,.1);
+    color: #d8b4fe;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    animation: fadeDown .8s ease both;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 8vw, 88px);
+    line-height: 1.05;
+    font-weight: 900;
+    letter-spacing: -5px;
+    max-width: 950px;
+    animation: fadeUp 1s ease both;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #c084fc, #ec4899, #818cf8);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradientMove 5s linear infinite;
+}
+
+@keyframes gradientMove {
+    to { background-position: 200% center; }
+}
+
+.hero p {
+    max-width: 620px;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.8;
+    margin: 28px 0 35px;
+    animation: fadeUp 1.2s ease both;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 1.4s ease both;
+}
+
+.primary-btn, .secondary-btn {
+    padding: 17px 27px;
+    border-radius: 13px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.primary-btn {
+    color: white;
+    background: linear-gradient(120deg, #9333ea, #6366f1);
+    box-shadow: 0 0 30px rgba(147,51,234,.3);
+}
+
+.secondary-btn {
+    color: white;
+    border: 1px solid rgba(255,255,255,.15);
+    background: rgba(255,255,255,.04);
+}
+
+.primary-btn:hover, .secondary-btn:hover {
+    transform: translateY(-5px);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 100px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading h2 {
+    font-size: clamp(34px, 5vw, 52px);
+    font-weight: 900;
+    letter-spacing: -2px;
+    margin-bottom: 17px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.small-label {
+    color: #c084fc;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    display: block;
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.stat-card {
+    padding: 30px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,.08);
+    background: rgba(255,255,255,.035);
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    transition: .3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(168,85,247,.5);
+}
+
+.stat-card h3 {
+    font-size: 36px;
+    color: #c084fc;
+    margin-bottom: 8px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* TOOLS */
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.tool-card {
+    padding: 35px;
+    border-radius: 23px;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.09);
+    backdrop-filter: blur(18px);
+    transition: .35s;
+    position: relative;
+    overflow: hidden;
+}
+
+.tool-card::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    background: rgba(168,85,247,.12);
+    filter: blur(65px);
+    top: -90px;
+    right: -90px;
+}
+
+.tool-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(168,85,247,.5);
+    box-shadow: 0 15px 50px rgba(0,0,0,.2);
+}
+
+.tool-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(168,85,247,.25), rgba(99,102,241,.2));
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+.tool-card h3 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.tool-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 23px;
+}
+
+.tool-card a {
+    color: #c084fc;
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+/* WORKSPACE */
+
+.workspace {
+    max-width: 950px;
+    margin: auto;
+    border: 1px solid rgba(255,255,255,.1);
+    background: rgba(18,14,32,.88);
+    backdrop-filter: blur(25px);
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 25px 100px rgba(0,0,0,.3);
+}
+
+.workspace-top {
+    padding: 22px 28px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.workspace-top h3 {
+    font-size: 17px;
+}
+
+.status {
+    font-size: 11px;
+    color: #86efac;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    padding: 22px 28px 0;
+    flex-wrap: wrap;
+}
+
+.tab {
+    padding: 12px 19px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.1);
+    background: rgba(255,255,255,.04);
+    color: #aaa4bd;
+    cursor: pointer;
+    font-weight: 700;
+    font-family: inherit;
+    transition: .3s;
+}
+
+.tab.active {
+    background: rgba(168,85,247,.2);
+    border-color: #a855f7;
+    color: white;
+}
+
+.tab:hover {
+    color: white;
+}
+
+.panel {
+    padding: 28px;
+    display: none;
+}
+
+.panel.active {
+    display: block;
+    animation: fadeUp .4s ease;
+}
+
+.panel label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 20px 0 10px;
+}
+
+.panel input, .panel textarea, .panel select {
+    width: 100%;
+    padding: 15px;
+    border-radius: 11px;
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(255,255,255,.045);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: .3s;
+}
+
+.panel input:focus, .panel textarea:focus, .panel select:focus {
+    border-color: #a855f7;
+    box-shadow: 0 0 15px rgba(168,85,247,.15);
+}
+
+.panel select option {
+    background: #171126;
+    color: white;
+}
+
+.panel textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.action-btn {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 11px;
+    color: white;
+    background: linear-gradient(120deg, #9333ea, #6366f1);
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: .3s;
+}
+
+.action-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 25px rgba(147,51,234,.3);
+}
+
+.output {
+    margin-top: 22px;
+    padding: 20px;
+    min-height: 70px;
+    border: 1px solid rgba(168,85,247,.2);
+    background: rgba(168,85,247,.06);
+    border-radius: 12px;
+    color: #ddd6fe;
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.output:empty {
+    display: none;
+}
+
+.copy-btn {
+    margin-top: 12px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.15);
+    color: #d8b4fe;
+    padding: 10px 15px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+}
+
+.copy-btn:hover {
+    background: rgba(168,85,247,.12);
+}
+
+/* FEATURES */
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature {
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,.08);
+    background: rgba(255,255,255,.035);
+    transition: .3s;
+}
+
+.feature:hover {
+    transform: translateY(-7px);
+    background: rgba(168,85,247,.07);
+}
+
+.feature .emoji {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.feature h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.feature p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* CTA */
+
+.cta {
+    text-align: center;
+    padding: 90px 30px;
+    max-width: 1000px;
+    margin: auto;
+    border: 1px solid rgba(168,85,247,.2);
+    background: linear-gradient(135deg, rgba(147,51,234,.12), rgba(99,102,241,.08));
+    border-radius: 28px;
+}
+
+.cta h2 {
+    font-size: clamp(32px, 5vw, 50px);
+    font-weight: 900;
+    letter-spacing: -2px;
+    margin-bottom: 18px;
+}
+
+.cta p {
+    color: var(--muted);
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 8%;
+    border-top: 1px solid rgba(255,255,255,.07);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer strong {
+    color: white;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        min-height: 700px;
+        padding-top: 150px;
+    }
+
+    .hero h1 {
+        letter-spacing: -3px;
+    }
+
+    .tools-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 75px 6%;
+    }
+
+    nav {
+        padding: 22px 6%;
+    }
+}
+
+@media (max-width: 450px) {
+    .hero p {
+        font-size: 15px;
+    }
+
+    .tool-card {
+        padding: 25px;
+    }
+
+    .workspace-top {
+        padding: 18px;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    .tabs {
+        padding: 18px 18px 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
 </style>
 </head>
+
 <body>
-<header>
-  <div class="logo">✦ AI <span>Hub</span></div>
-  <div>Smart digital tools</div>
-</header>
 
-<main>
-<section class="hero">
-  <h1>Tools for a <span>Smarter</span> Workflow</h1>
-  <p>A simple collection of useful tools to help you create better prompts and work with text.</p>
-</section>
-
-<div class="tabs">
-  <button class="tab active" id="builderTab">Prompt Builder</button>
-  <button class="tab" id="textTab">Text Tools</button>
+<div class="background">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
 </div>
 
-<section class="panel" id="builder">
-  <h2>✦ AI Prompt Builder</h2>
-  <p style="color:#999">Create clear, structured prompts for AI assistants.</p>
+<nav>
+    <div class="logo">AI<span>HUB.</span></div>
 
-  <label for="task">What do you want the AI to do?</label>
-  <input id="task" placeholder="Example: Explain how solar energy works">
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#tools">Tools</a>
+        <a href="#workspace">Workspace</a>
+        <a href="#features">Features</a>
+    </div>
 
-  <label for="context">Additional context</label>
-  <textarea id="context" placeholder="Add any useful details..."></textarea>
+    <a href="#workspace" class="nav-button">Get Started ↗</a>
+</nav>
 
-  <label for="tone">Choose a tone</label>
-  <select id="tone">
-    <option>Professional</option>
-    <option>Friendly</option>
-    <option>Creative</option>
-    <option>Simple and clear</option>
-    <option>Technical</option>
-  </select>
+<header class="hero" id="home">
+    <div class="tag">✦ YOUR PERSONAL AI WORKSPACE</div>
 
-  <label for="format">Desired output format</label>
-  <select id="format">
-    <option>Step-by-step explanation</option>
-    <option>Bullet points</option>
-    <option>Detailed article</option>
-    <option>Short summary</option>
-    <option>Code with explanations</option>
-  </select>
+    <h1>
+        Unlock the power of
+        <span class="gradient-text">Artificial Intelligence.</span>
+    </h1>
 
-  <div class="actions">
-    <button class="primary" id="generate">Generate Prompt</button>
-    <button class="secondary" id="clearPrompt">Clear</button>
-  </div>
+    <p>
+        Explore powerful AI tools, create better prompts and transform
+        the way you work. Everything you need, in one place.
+    </p>
 
-  <div class="panel" style="margin-top:25px;margin-bottom:0">
-    <h3>Your generated prompt</h3>
-    <div class="output" id="result">Your prompt will appear here...</div>
-    <button class="secondary" id="copyPrompt">Copy Prompt</button>
-  </div>
+    <div class="hero-buttons">
+        <a href="#workspace" class="primary-btn">Explore Workspace ↗</a>
+        <a href="#tools" class="secondary-btn">Discover Tools</a>
+    </div>
+</header>
+
+<section class="reveal">
+    <div class="stats">
+        <div class="stat-card">
+            <h3>AI</h3>
+            <p>Smart workspace</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>24/7</h3>
+            <p>Always accessible</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>∞</h3>
+            <p>Creative possibilities</p>
+        </div>
+    </div>
 </section>
 
-<section class="panel hidden" id="textTools">
-  <h2>Text Tools</h2>
-  <p style="color:#999">Quick and simple text editing utilities.</p>
-  <label for="textInput">Enter your text</label>
-  <textarea id="textInput" placeholder="Type or paste your text here..."></textarea>
+<section id="tools">
+    <div class="section-heading reveal">
+        <span class="small-label">WHAT YOU CAN DO</span>
+        <h2>Powerful <span class="gradient-text">AI Tools.</span></h2>
+        <p>Everything you need to make your workflow smarter.</p>
+    </div>
 
-  <div class="stats">
-    <span>Words: <b id="words">0</b></span>
-    <span>Characters: <b id="chars">0</b></span>
-    <span>Sentences: <b id="sentences">0</b></span>
-  </div>
+    <div class="tools-grid">
+        <div class="tool-card reveal">
+            <div class="tool-icon">✦</div>
+            <h3>Prompt Builder</h3>
+            <p>
+                Create detailed and effective AI prompts in seconds.
+                Get better results from your favorite AI tools.
+            </p>
+            <a href="#workspace">Try Prompt Builder ↗</a>
+        </div>
 
-  <div class="actions">
-    <button class="primary" id="upper">UPPERCASE</button>
-    <button class="secondary" id="lower">lowercase</button>
-    <button class="secondary" id="clean">Clean spaces</button>
-    <button class="secondary" id="copyText">Copy text</button>
-    <button class="secondary" id="clearText">Clear</button>
-  </div>
+        <div class="tool-card reveal">
+            <div class="tool-icon">⌘</div>
+            <h3>Text Tools</h3>
+            <p>
+                Transform, improve and format your text with
+                simple and useful text utilities.
+            </p>
+            <a href="#workspace">Try Text Tools ↗</a>
+        </div>
+
+        <div class="tool-card reveal">
+            <div class="tool-icon">⚡</div>
+            <h3>Smart Workflow</h3>
+            <p>
+                Organize your ideas and make everyday tasks
+                easier with a simple workspace.
+            </p>
+            <a href="#features">Explore Features ↗</a>
+        </div>
+
+        <div class="tool-card reveal">
+            <div class="tool-icon">◈</div>
+            <h3>Creative Space</h3>
+            <p>
+                Turn your ideas into something new.
+                Experiment, create and explore possibilities.
+            </p>
+            <a href="#workspace">Start Creating ↗</a>
+        </div>
+    </div>
 </section>
-</main>
 
-<footer>AI Hub · A simple open-source digital toolkit</footer>
+<section id="workspace">
+    <div class="section-heading reveal">
+        <span class="small-label">INTERACTIVE WORKSPACE</span>
+        <h2>Your AI <span class="gradient-text">Workspace.</span></h2>
+        <p>Use the tools below directly on this website.</p>
+    </div>
+
+    <div class="workspace reveal">
+        <div class="workspace-top">
+            <h3>✦ AI Hub Workspace</h3>
+            <span class="status">● SYSTEM READY</span>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" data-tab="prompt">Prompt Builder</button>
+            <button class="tab" data-tab="text">Text Tools</button>
+        </div>
+
+        <div class="panel active" id="prompt">
+            <h3>Build your AI prompt</h3>
+
+            <label for="role">AI Role</label>
+            <input id="role" type="text" placeholder="Example: Professional designer">
+
+            <label for="task">What do you want the AI to do?</label>
+            <textarea id="task" placeholder="Describe your task..."></textarea>
+
+            <label for="style">Response Style</label>
+            <select id="style">
+                <option value="Professional and detailed">Professional</option>
+                <option value="Creative and original">Creative</option>
+                <option value="Simple and easy to understand">Simple</option>
+                <option value="Friendly and conversational">Friendly</option>
+                <option value="Technical and precise">Technical</option>
+            </select>
+
+            <label for="details">Additional Details</label>
+            <input id="details" type="text" placeholder="Optional instructions...">
+
+            <button class="action-btn" onclick="generatePrompt()">Generate Prompt ✦</button>
+
+            <div class="output" id="promptOutput"></div>
+            <button class="copy-btn" id="promptCopy" onclick="copyOutput('promptOutput')" style="display:none">Copy Prompt</button>
+        </div>
+
+        <div class="panel" id="text">
+            <h3>Text Transformation</h3>
+
+            <label for="textInput">Enter your text</label>
+            <textarea id="textInput" placeholder="Write or paste your text here..."></textarea>
+
+            <label for="operation">Choose an operation</label>
+            <select id="operation">
+                <option value="upper">UPPERCASE</option>
+                <option value="lower">lowercase</option>
+                <option value="capitalize">Capitalize Each Word</option>
+                <option value="sentence">Sentence case</option>
+                <option value="reverse">Reverse Text</option>
+                <option value="spaces">Remove Extra Spaces</option>
+            </select>
+
+            <button class="action-btn" onclick="transformText()">Transform Text ⚡</button>
+
+            <div class="output" id="textOutput"></div>
+            <button class="copy-btn" id="textCopy" onclick="copyOutput('textOutput')" style="display:none">Copy Text</button>
+        </div>
+    </div>
+</section>
+
+<section id="features">
+    <div class="section-heading reveal">
+        <span class="small-label">WHY AI HUB</span>
+        <h2>Designed for <span class="gradient-text">Creativity.</span></h2>
+        <p>A clean and powerful space to help you get more done.</p>
+    </div>
+
+    <div class="features-grid">
+        <div class="feature reveal">
+            <div class="emoji">🚀</div>
+            <h3>Fast & Simple</h3>
+            <p>Easy-to-use tools with a clean interface and a smooth experience.</p>
+        </div>
+
+        <div class="feature reveal">
+            <div class="emoji">🎨</div>
+            <h3>Modern Design</h3>
+            <p>A modern interface with beautiful gradients and smooth animations.</p>
+        </div>
+
+        <div class="feature reveal">
+            <div class="emoji">💡</div>
+            <h3>Creative Freedom</h3>
+            <p>Build ideas, experiment with prompts and discover new possibilities.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="cta reveal">
+        <span class="small-label">READY TO START?</span>
+        <h2>Make your ideas <span class="gradient-text">happen.</span></h2>
+        <p>Explore the workspace and discover what you can create.</p>
+        <a href="#workspace" class="primary-btn">Open AI Workspace ↗</a>
+    </div>
+</section>
+
+<footer>
+    <div class="logo">AI<span>HUB.</span></div>
+    <p>© 2026 AI Hub. Built for creativity.</p>
+    <p>Explore. Create. Innovate.</p>
+</footer>
 
 <script>
-const builderTab=document.getElementById("builderTab");
-const textTab=document.getElementById("textTab");
-const builder=document.getElementById("builder");
-const textTools=document.getElementById("textTools");
 
-builderTab.onclick=()=>{
-  builder.classList.remove("hidden");
-  textTools.classList.add("hidden");
-  builderTab.classList.add("active");
-  textTab.classList.remove("active");
-};
+/* TAB SWITCHING */
 
-textTab.onclick=()=>{
-  textTools.classList.remove("hidden");
-  builder.classList.add("hidden");
-  textTab.classList.add("active");
-  builderTab.classList.remove("active");
-};
+const tabs = document.querySelectorAll(".tab");
+const panels = document.querySelectorAll(".panel");
 
-const task=document.getElementById("task");
-const context=document.getElementById("context");
-const result=document.getElementById("result");
+tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+        tabs.forEach(item => item.classList.remove("active"));
+        panels.forEach(panel => panel.classList.remove("active"));
 
-document.getElementById("generate").onclick=()=>{
-  if(!task.value.trim()){
-    alert("Please enter a task first.");
-    return;
-  }
-  result.textContent=
-`Act as a helpful expert.
+        tab.classList.add("active");
+
+        const target = document.getElementById(tab.dataset.tab);
+        if (target) target.classList.add("active");
+    });
+});
+
+/* PROMPT BUILDER */
+
+function generatePrompt() {
+    const role = document.getElementById("role").value.trim();
+    const task = document.getElementById("task").value.trim();
+    const style = document.getElementById("style").value;
+    const details = document.getElementById("details").value.trim();
+
+    if (!task) {
+        alert("Please describe what you want the AI to do.");
+        return;
+    }
+
+    const prompt = `Act as ${role || "a helpful AI assistant"}.
 
 Your task:
-${task.value.trim()}
+${task}
 
-Additional context:
-${context.value.trim() || "No additional context provided."}
+Response style:
+${style}
 
-Tone: ${document.getElementById("tone").value}
+Additional instructions:
+${details || "Use your best judgment and provide a useful response."}
 
-Output format: ${document.getElementById("format").value}
+Make sure your response is clear, relevant and well structured.`;
 
-Please provide an accurate, clear and well-structured response.`;
-};
-
-document.getElementById("clearPrompt").onclick=()=>{
-  task.value="";
-  context.value="";
-  result.textContent="Your prompt will appear here...";
-};
-
-async function copyContent(content){
-  try{
-    await navigator.clipboard.writeText(content);
-    alert("Copied successfully!");
-  }catch(e){
-    alert("Copy is unavailable in this browser.");
-  }
+    document.getElementById("promptOutput").textContent = prompt;
+    document.getElementById("promptCopy").style.display = "inline-block";
 }
 
-document.getElementById("copyPrompt").onclick=()=>{
-  if(result.textContent!=="Your prompt will appear here...")
-    copyContent(result.textContent);
-};
+/* TEXT TOOLS */
 
-const textInput=document.getElementById("textInput");
+function transformText() {
+    const text = document.getElementById("textInput").value;
+    const operation = document.getElementById("operation").value;
 
-function updateStats(){
-  const value=textInput.value;
-  document.getElementById("words").textContent=
-    value.trim()?value.trim().split(/\s+/).length:0;
-  document.getElementById("chars").textContent=value.length;
-  document.getElementById("sentences").textContent=
-    (value.match(/[.!?]+/g)||[]).length;
+    if (!text.trim()) {
+        alert("Please enter some text first.");
+        return;
+    }
+
+    let result = text;
+
+    switch (operation) {
+        case "upper":
+            result = text.toUpperCase();
+            break;
+
+        case "lower":
+            result = text.toLowerCase();
+            break;
+
+        case "capitalize":
+            result = text.toLowerCase().replace(/\b\p{L}/gu, letter => letter.toUpperCase());
+            break;
+
+        case "sentence":
+            result = text.toLowerCase().replace(/(^\s*\p{L}|[.!?]\s*\p{L})/gu, letter => letter.toUpperCase());
+            break;
+
+        case "reverse":
+            result = Array.from(text).reverse().join("");
+            break;
+
+        case "spaces":
+            result = text.trim().replace(/\s+/g, " ");
+            break;
+    }
+
+    document.getElementById("textOutput").textContent = result;
+    document.getElementById("textCopy").style.display = "inline-block";
 }
 
-textInput.addEventListener("input",updateStats);
+/* COPY BUTTON */
 
-document.getElementById("upper").onclick=()=>{
-  textInput.value=textInput.value.toUpperCase();
-  updateStats();
-};
-document.getElementById("lower").onclick=()=>{
-  textInput.value=textInput.value.toLowerCase();
-  updateStats();
-};
-document.getElementById("clean").onclick=()=>{
-  textInput.value=textInput.value.trim().replace(/\s+/g," ");
-  updateStats();
-};
-document.getElementById("copyText").onclick=()=>{
-  if(textInput.value)copyContent(textInput.value);
-};
-document.getElementById("clearText").onclick=()=>{
-  textInput.value="";
-  updateStats();
-};
+async function copyOutput(id) {
+    const text = document.getElementById(id).textContent;
+
+    try {
+        await navigator.clipboard.writeText(text);
+        alert("Copied successfully!");
+    } catch (error) {
+        const area = document.createElement("textarea");
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+        alert("Copied successfully!");
+    }
+}
+
+/* SCROLL REVEAL ANIMATIONS */
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
 </script>
+
 </body>
 </html>
